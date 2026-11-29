@@ -133,24 +133,40 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Static GitHub Pages cannot process form submissions by itself.
-  // This accessible mailto fallback prepares an email in the visitor's email app.
-  contactForm.addEventListener("submit", (event) => {
+  // Submit contact messages through Web3Forms (works with static GitHub Pages).
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!contactForm.reportValidity()) return;
 
-    const formData = new FormData(contactForm);
-    const name = String(formData.get("name")).trim();
-    const senderEmail = String(formData.get("email")).trim();
-    const subject = String(formData.get("subject")).trim();
-    const message = String(formData.get("message")).trim();
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton.innerHTML;
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+    formFeedback.textContent = "";
 
-    const emailSubject = encodeURIComponent(subject);
-    const emailBody = encodeURIComponent(
-      `Hello Faiza,\n\n${message}\n\nRegards,\n${name}\n${senderEmail}`
-    );
+    try {
+      const formData = new FormData(contactForm);
+      // Web3Forms uses the subject field; map the visitor-entered subject to it.
+      formData.set("subject", formData.get("subject_line") || "New portfolio message");
+      formData.delete("subject_line");
 
-    formFeedback.textContent = "Your email application is opening with the message prepared.";
-    window.location.href = `mailto:faizarahman2001@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+      const response = await fetch(contactForm.action, {
+        method: "POST",
+        body: formData
+      });
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        formFeedback.textContent = "Thank you! Your message has been sent successfully.";
+        contactForm.reset();
+      } else {
+        throw new Error(result.message || "Message could not be sent.");
+      }
+    } catch (error) {
+      formFeedback.textContent = "Sorry, your message could not be sent right now. Please email faizarahman2001@gmail.com directly.";
+    } finally {
+      submitButton.disabled = false;
+      submitButton.innerHTML = originalButtonText;
+    }
   });
 });

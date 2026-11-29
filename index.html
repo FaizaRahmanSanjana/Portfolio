@@ -344,7 +344,12 @@
             <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
           </div>
 
-          <form class="contact-form panel reveal" id="contact-form">
+          <form class="contact-form panel reveal" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <!-- Web3Forms access key: identifies the inbox configured for this form. -->
+            <input type="hidden" name="access_key" value="a72b2c40-aaab-411d-a8c0-6daf1bce0543">
+            <input type="hidden" name="from_name" value="Faiza Rahman Portfolio">
+            <input type="hidden" name="subject" value="New message from Faiza Rahman's portfolio">
+            <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
             <div class="form-row">
               <label for="name">Your name</label>
               <input id="name" name="name" type="text" placeholder="Name" autocomplete="name" required>
@@ -355,14 +360,14 @@
             </div>
             <div class="form-row">
               <label for="subject">Subject</label>
-              <input id="subject" name="subject" type="text" placeholder="What would you like to discuss?" required>
+              <input id="subject" name="subject_line" type="text" placeholder="What would you like to discuss?" required>
             </div>
             <div class="form-row">
               <label for="message">Message</label>
               <textarea id="message" name="message" rows="5" placeholder="Write your message..." required></textarea>
             </div>
-            <button class="button button-primary submit-button" type="submit">Prepare Email <span aria-hidden="true">↗</span></button>
-            <p class="form-note">This form opens your email application with the message prepared. See README.md to connect Formspree or Web3Forms for direct submissions.</p>
+            <button class="button button-primary submit-button" type="submit">Send Message <span aria-hidden="true">↗</span></button>
+            <p class="form-note">Your message will be sent securely through Web3Forms. Please do not include passwords or other sensitive information.</p>
             <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
           </form>
         </div>
